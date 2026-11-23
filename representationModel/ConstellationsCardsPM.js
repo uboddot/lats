@@ -8,7 +8,7 @@ export class ConstellationsCardsPM {
   /**
    * @type {Array<ConstellationSky>}
    * @description An array of Skies with a constellation */
-  constellationSkies = [];
+  constellationSkies = new State([]);
 
   /**
    * @type {ConstellationSky}
@@ -17,9 +17,14 @@ export class ConstellationsCardsPM {
   selectedConstellationSky = new State(null);
 
   constructor(constellations) {
-    this.constellationSkies = constellations
+    constellations
       .getAsArray()
-      .map((constellationSky) => new ConstellationSky(constellationSky));
+      .map((constellationSky) =>
+        this.constellationSkies.update([
+          ...this.constellationSkies.peek(),
+          new ConstellationSky(constellationSky),
+        ]),
+      );
   }
 
   isSelected(constellation) {
@@ -28,7 +33,12 @@ export class ConstellationsCardsPM {
   }
 
   getCurrentlyActiveConstellationName() {
-    return this.selectedConstellationSky.peek()?.constellationName;
+    const currentySelected = this.selectedConstellationSky.peek();
+    this.selectedConstellationSky.update(null);
+    this.constellationSkies.update(
+      this.constellationSkies.peek().filter((sky) => sky !== currentySelected),
+    );
+    return currentySelected.constellationName;
   }
 }
 

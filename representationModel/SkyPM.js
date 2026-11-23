@@ -60,6 +60,7 @@ export class SkyPM {
   saveConstellation() {
     const nameOfConstellation =
       this.gamePM.getCurrentlyActiveConstellationName();
+
     let newConstellation = new ConstellationPM(
       this.lines.peek(),
       nameOfConstellation,

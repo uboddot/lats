@@ -11,7 +11,7 @@ const gamePM = new GamePM(new Game());
 
 function App() {
   return h(
-    Provider,
+    Provider, // Game Context Provider
     { context: GameContext, value: gamePM },
     h(
       "div",

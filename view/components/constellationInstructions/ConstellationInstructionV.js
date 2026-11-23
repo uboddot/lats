@@ -21,22 +21,24 @@ export function ConstellationInstructionV() {
     },
     // "here goes constellation cards",
     () =>
-      constellationsCardsPM.constellationSkies.map((constellation, i) =>
-        h(
-          "div",
-          {
-            style: `--card-position: ${i}`,
-            onclick: () => {
-              constellationsCardsPM.selectedConstellationSky.update(
-                constellation,
-              );
+      constellationsCardsPM.constellationSkies
+        .subscribe()
+        .map((constellation, i) =>
+          h(
+            "div",
+            {
+              style: `--card-position: ${i}`,
+              onclick: () => {
+                constellationsCardsPM.selectedConstellationSky.update(
+                  constellation,
+                );
+              },
             },
-          },
-          ConstellationCardV(
-            constellation,
-            constellationsCardsPM.isSelected(constellation),
+            ConstellationCardV(
+              constellation,
+              constellationsCardsPM.isSelected(constellation),
+            ),
           ),
         ),
-      ),
   );
 }
