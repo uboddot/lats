@@ -14,12 +14,14 @@ export const CONSTELLATION_COLORS = [
 export class ConstellationPM {
   lines = [];
   color = "green";
+  name = null;
 
-  constructor(lines = []) {
+  constructor(lines = [], constellationName) {
     this.lines = lines;
     this.color = CONSTELLATION_COLORS.at(
       Math.random() * CONSTELLATION_COLORS.length,
     );
+    this.name = constellationName;
   }
 
   static fromModel(constellation, pmByTile) {
@@ -30,6 +32,7 @@ export class ConstellationPM {
           to: pmByTile.get(line.toTile),
         };
       }),
+      constellation.name,
     );
   }
 }

@@ -26,6 +26,10 @@ export class ConstellationsCardsPM {
     console.log("checked selected");
     return constellation === this.selectedConstellationSky.subscribe();
   }
+
+  getCurrentlyActiveConstellationName() {
+    return this.selectedConstellationSky.peek()?.constellationName;
+  }
 }
 
 export class ConstellationSky {

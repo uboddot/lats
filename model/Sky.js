@@ -7,9 +7,10 @@ export class Sky {
   constructor(width, height) {
     this.#setTiles(width, height);
     this.constillations.push(
-      new Constellation([
-        new ConstellationLine(this.#tileAt(0, 0), this.#tileAt(1, 1)),
-      ]),
+      new Constellation(
+        [new ConstellationLine(this.#tileAt(0, 0), this.#tileAt(1, 1))],
+        "Simpleton",
+      ),
     );
   }
 

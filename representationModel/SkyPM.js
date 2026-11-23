@@ -8,9 +8,11 @@ export class SkyPM {
   cursor = new CursorPM();
   lines = new State([]);
   toCursorLine = new State(null);
+
+  /** The State of an array of ConstellationPM's  */
   constellations = new State([]); // of ConstellationPM
 
-  constructor(sky) {
+  constructor(sky, gamePM) {
     this.sky = sky;
     this.rows = sky.getHeight();
     this.columns = sky.getWidth();
@@ -22,6 +24,7 @@ export class SkyPM {
     sky.constillations.map((constellation) =>
       this.#instanciateConstellationsFromModel(constellation, pmByTile),
     );
+    this.gamePM = gamePM;
   }
 
   selectTile(selectedTile) {
@@ -51,8 +54,16 @@ export class SkyPM {
     }
   }
 
+  /**
+   * Save the current lines as a {@link ConstellationPM} {@link SkyPM.constellations} and then sets the current lines to be empty.
+   */
   saveConstellation() {
-    let newConstellation = new ConstellationPM(this.lines.peek());
+    const nameOfConstellation =
+      this.gamePM.getCurrentlyActiveConstellationName();
+    let newConstellation = new ConstellationPM(
+      this.lines.peek(),
+      nameOfConstellation,
+    );
     this.constellations.update([
       ...this.constellations.peek(),
       newConstellation,

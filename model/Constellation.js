@@ -4,6 +4,8 @@
 export class Constellation {
   /** @typedef ConstellationLine[] */
   lines = [];
+  /** @typedef String */
+  name;
 
   /**
    * @returns {Iterable} An Iterable of ConstellationLines
@@ -15,10 +17,11 @@ export class Constellation {
   /**
    * @param {Iterable<ConstellationLine>} constilationLines
    */
-  constructor(constilationLines) {
+  constructor(constilationLines, name) {
     this.lines = constilationLines.map((line) => {
       return new ConstellationLine(line.fromTile, line.toTile);
     });
+    this.name = name;
   }
 }
 
