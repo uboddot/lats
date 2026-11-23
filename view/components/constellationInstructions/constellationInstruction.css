@@ -2,18 +2,14 @@
   grid-column: 1;
   grid-row: 2;
 
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: repeat(3, minmax(auto, 1fr));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .constellation-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr 4fr;
-
-  height: 200px;
-  grid-row: var(--card-position);
+  display: flex;
+  flex-direction: column;
 
   border: 1px var(--color-border) solid;
   border-radius: 0.5rem;
@@ -26,5 +22,9 @@
 }
 
 .constellation-card > h2 {
-  /* color: var(); */
+  margin: 0.25rem;
+}
+
+.constellation-card .sky {
+  aspect-ratio: var(--cols) / var(--rows);
 }

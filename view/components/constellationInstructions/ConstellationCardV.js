@@ -13,6 +13,6 @@ export function ConstellationCardV(constellation, isSelected) {
       class: `constellation-card ${isSelected ? "selected" : ""}`,
     },
     h("h2", {}, constellation.constellationName),
-    SkyV(constellation.skyPM),
+    isSelected ? SkyV(constellation.skyPM) : null,
   );
 }
