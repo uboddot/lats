@@ -4,7 +4,7 @@ import { SkyPM } from "./representationModel/SkyPM.js";
 import { ConstellationsCardsPM } from "./representationModel/ConstellationsCardsPM.js";
 import { Game } from "./model/Game.js";
 import { ConstellationPanel } from "./view/components/constellaionPanel/ConstellationPanel.js";
-import { ConstellationInstruction } from "./view/components/ConstellationInstruction.js";
+import { ConstellationInstructionV } from "./view/components/constellationInstructions/ConstellationInstructionV.js";
 import { SkyControlls } from "./view/components/SkyControlls.js";
 
 const game = new Game();
@@ -16,7 +16,7 @@ function App() {
   return h(
     "div",
     { id: "app-layout" },
-    ConstellationInstruction(constellationsCardsPM),
+    ConstellationInstructionV(constellationsCardsPM),
     SkyBoard(skyPM),
     ConstellationPanel(skyPM),
     SkyControlls(skyPM),

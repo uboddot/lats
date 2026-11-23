@@ -1,0 +1,30 @@
+.constellation-instruction {
+  grid-column: 1;
+  grid-row: 2;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, minmax(auto, 1fr));
+}
+
+.constellation-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 4fr;
+
+  height: 200px;
+  grid-row: var(--card-position);
+
+  border: 1px var(--color-border) solid;
+  border-radius: 0.5rem;
+
+  opacity: 0.5;
+}
+
+.constellation-card.selected {
+  opacity: 1;
+}
+
+.constellation-card > h2 {
+  /* color: var(); */
+}
