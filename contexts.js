@@ -1,3 +1,3 @@
-import { Context, State } from "./laf/index.js";
+import { Context } from "./laf/index.js";
 
-export const CountContext = new Context(new State(0));
+export const GameContext = new Context(null);

@@ -3,10 +3,12 @@ import { TileV } from "./TileV.js";
 import { linkCSS } from "../util.js";
 import { DrawingConstellationV } from "./DrawingConstellationV.js";
 import { ConstellationV } from "./ConstellationV.js";
+import { GameContext } from "../../../contexts.js";
 
 linkCSS("./sky.css", import.meta.url);
 
-export function SkyBoard(skyPM) {
+export function SkyBoard() {
+  const skyPM = GameContext.use().getSkyPM();
   return h("div", { class: "board" }, SkyV(skyPM));
 }
 
