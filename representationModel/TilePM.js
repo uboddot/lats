@@ -28,8 +28,8 @@ export class TilePM {
     };
   }
 
-  select() {
-    this.sky.selectTile(this);
+  select(continueDrawing) {
+    this.sky.selectTile(this, continueDrawing);
   }
 
   showAsSelected(bool) {

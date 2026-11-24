@@ -25,14 +25,13 @@ export function SkyV(skyPM) {
           ((e.clientY - r.top) / r.height) * skyPM.rows,
         );
       },
+      onmouseleave: () => skyPM.cursor.leave(),
       tabindex: 0,
       onkeydown: (e) => {
         if (e.key === "Escape") {
-          console.log("escape down");
           skyPM.unselectTile();
         }
       },
-      onmouseleave: () => skyPM.cursor.leave(),
     },
     skyPM.tiles.map((t) => TileV(t)),
     DrawingConstellationV(skyPM),

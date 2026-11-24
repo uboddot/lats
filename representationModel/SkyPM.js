@@ -43,8 +43,9 @@ export class SkyPM {
    * If the selected tile was already selected, unselect it.
    * If another tile was already selected, build a new line and reset the selectedTile to null.
    * @param {TilePM} selectedTile
+   * @param {Boolean} continueDrawing
    */
-  selectTile(selectedTile) {
+  selectTile(selectedTile, continueDrawing) {
     if (this.selectedTile.peek() === null) {
       this.selectedTile.update(selectedTile);
       selectedTile.showAsSelected(true);
@@ -67,8 +68,14 @@ export class SkyPM {
         },
       ]);
       fromStar.showAsSelected(false);
-      this.toCursorLine.update(null);
-      this.selectedTile.update(null);
+      this.toCursorLine.update(
+        continueDrawing
+          ? {
+              from: selectedTile.pointOfStar(),
+            }
+          : null,
+      );
+      this.selectedTile.update(continueDrawing ? selectedTile : null);
     }
   }
 

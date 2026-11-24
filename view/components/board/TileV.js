@@ -11,7 +11,7 @@ export function TileV(t) {
       class: "tile",
       onmouseenter: () => t.hover(),
       onmouseleave: () => t.unhover(),
-      onclick: () => t.select(),
+      onclick: (e) => t.select(e.ctrlKey),
       style: `--col: ${t.gridColumn}; --row: ${t.gridRow};`,
     },
     StarV(t.star),
