@@ -25,6 +25,13 @@ export function SkyV(skyPM) {
           ((e.clientY - r.top) / r.height) * skyPM.rows,
         );
       },
+      tabindex: 0,
+      onkeydown: (e) => {
+        if (e.key === "Escape") {
+          console.log("escape down");
+          skyPM.unselectTile();
+        }
+      },
       onmouseleave: () => skyPM.cursor.leave(),
     },
     skyPM.tiles.map((t) => TileV(t)),

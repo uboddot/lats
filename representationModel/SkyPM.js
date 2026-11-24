@@ -4,7 +4,11 @@ import { CursorPM } from "./CursorPM.js";
 import { ConstellationPM } from "./ConstellationPM.js";
 
 export class SkyPM {
-  selectedTiles = [];
+  /**
+   * @description the currently selected tile.
+   * @type {TilePM}
+   */
+  selectedTile = new State(null);
   cursor = new CursorPM();
   lines = new State([]);
   toCursorLine = new State(null);
@@ -27,21 +31,34 @@ export class SkyPM {
     this.gamePM = gamePM;
   }
 
+  unselectTile() {
+    if (this.selectedTile.peek() === null) return;
+    this.selectedTile.peek().showAsSelected(false);
+    this.selectedTile.update(null);
+    this.toCursorLine.update(null);
+  }
+
+  /**
+   * If no tile is yet selected, safe the selected tile under selectedTile and update cursor.
+   * If the selected tile was already selected, unselect it.
+   * If another tile was already selected, build a new line and reset the selectedTile to null.
+   * @param {TilePM} selectedTile
+   */
   selectTile(selectedTile) {
-    if (this.selectedTiles.length === 0) {
-      this.selectedTiles.push(selectedTile);
+    if (this.selectedTile.peek() === null) {
+      this.selectedTile.update(selectedTile);
       selectedTile.showAsSelected(true);
       this.toCursorLine.update({
         from: selectedTile.pointOfStar(),
       });
       return;
     } else {
-      if (this.selectedTiles.includes(selectedTile)) {
-        this.selectedTiles.pop().showAsSelected(false);
-        this.toCursorLine.update(null);
+      // selected twice unselects it.
+      if (this.selectedTile.peek() === selectedTile) {
+        this.unselectTile();
         return;
       }
-      let fromStar = this.selectedTiles.pop();
+      let fromStar = this.selectedTile.peek();
       this.lines.update([
         ...this.lines.peek(),
         {
@@ -51,6 +68,7 @@ export class SkyPM {
       ]);
       fromStar.showAsSelected(false);
       this.toCursorLine.update(null);
+      this.selectedTile.update(null);
     }
   }
 

@@ -6,7 +6,7 @@ import { Constellations } from "./Constellations.js";
  */
 export class Game {
   constructor() {
-    this.sky = new Sky(5, 5);
+    this.sky = new Sky(10, 10);
     this.constellations = new Constellations();
   }
 }

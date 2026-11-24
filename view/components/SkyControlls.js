@@ -10,6 +10,18 @@ export function SkyControlls() {
   return h(
     "div",
     { class: "sky-controlls" },
+    // unselect tile
+    h(
+      "button",
+      {
+        class: () =>
+          skyPM.selectedTile.subscribe() === null ? "" : "selectable",
+        onclick: () => {
+          skyPM.unselectTile();
+        },
+      },
+      "unselect",
+    ),
     // constellation save
     h(
       "button",
