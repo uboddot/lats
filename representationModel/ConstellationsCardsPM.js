@@ -6,12 +6,12 @@ import { State } from "../laf/index.js";
  */
 export class ConstellationsCardsPM {
   /**
-   * @type {Array<ConstellationSky>}
+   * @type {Array<ConstellationSkyPM>}
    * @description An array of Skies with a constellation */
   constellationSkies = new State([]);
 
   /**
-   * @type {ConstellationSky}
+   * @type {ConstellationSkyPM}
    * @description The currently selected Constellation Sky
    */
   selectedConstellationSky = new State(null);
@@ -22,14 +22,14 @@ export class ConstellationsCardsPM {
       .map((constellationSky) =>
         this.constellationSkies.update([
           ...this.constellationSkies.peek(),
-          new ConstellationSky(constellationSky),
+          new ConstellationSkyPM(constellationSky),
         ]),
       );
   }
 
   /**
    * Updates the selected Constellation. If the constellation was already active, unselect it.
-   * @param {ConstellationSky} constellation
+   * @param {ConstellationSkyPM} constellation
    */
   selectCard(constellation) {
     this.selectedConstellationSky.update(
@@ -54,7 +54,10 @@ export class ConstellationsCardsPM {
   }
 }
 
-export class ConstellationSky {
+/**
+ * The PM of a Sky with a single constellation and a name for that constellation.
+ */
+export class ConstellationSkyPM {
   constructor(constellationSkyModel) {
     this.skyPM = new SkyPM(constellationSkyModel.sky);
     this.constellationName = constellationSkyModel.constellationName;

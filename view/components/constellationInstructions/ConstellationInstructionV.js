@@ -19,7 +19,7 @@ export function ConstellationInstructionV() {
     {
       class: "constellation-instruction",
     },
-    // "here goes constellation cards",
+    // iterate over constellations, to represent them with a card
     () =>
       constellationsCardsPM.constellationSkies
         .subscribe()
