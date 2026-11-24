@@ -29,9 +29,7 @@ export function ConstellationInstructionV() {
             {
               style: `--card-position: ${i}`,
               onclick: () => {
-                constellationsCardsPM.selectedConstellationSky.update(
-                  constellation,
-                );
+                constellationsCardsPM.selectCard(constellation);
               },
             },
             ConstellationCardV(

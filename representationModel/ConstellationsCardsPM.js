@@ -27,6 +27,18 @@ export class ConstellationsCardsPM {
       );
   }
 
+  /**
+   * Updates the selected Constellation. If the constellation was already active, unselect it.
+   * @param {ConstellationSky} constellation
+   */
+  selectCard(constellation) {
+    this.selectedConstellationSky.update(
+      constellation === this.selectedConstellationSky.peek()
+        ? null
+        : constellation,
+    );
+  }
+
   isSelected(constellation) {
     console.log("checked selected");
     return constellation === this.selectedConstellationSky.subscribe();
