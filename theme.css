@@ -13,7 +13,7 @@
   --color-accent: aquamarine; /* highlights, stand out */
   --color-background: rgb(0, 0, 0);
   --color-surface: rgb(25, 32, 90);
-  --color-border: pink;
+  --color-border: rgb(255, 243, 245);
 
   --color-text: beige;
   --color-text-muted: rgb(190, 190, 170);

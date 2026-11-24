@@ -31,6 +31,9 @@ export class SkyPM {
     this.gamePM = gamePM;
   }
 
+  /**
+   * No new line is being drawn.
+   */
   unselectTile() {
     if (this.selectedTile.peek() === null) return;
     this.selectedTile.peek().showAsSelected(false);

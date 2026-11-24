@@ -1,3 +1,5 @@
+import { Reducer, State } from "../laf/index.js";
+
 export const CONSTELLATION_COLORS = [
   "#a8c8ff", // sky blue
   "#9ee8ff", // cyan
@@ -15,6 +17,11 @@ export class ConstellationPM {
   lines = [];
   color = "green";
   name = null;
+  /** flag for constellation card is hovered */
+  hovered = new State(false);
+
+  /** flag for constellation card is selected */
+  selected = new Reducer((v) => !v, false);
 
   constructor(lines = [], constellationName) {
     this.lines = lines;
@@ -34,5 +41,20 @@ export class ConstellationPM {
       }),
       constellation.name,
     );
+  }
+
+  /**
+   * To mark the constellation as hovered or not.
+   * @param {Boolean} boolean
+   */
+  setHovered(boolean) {
+    this.hovered.update(boolean);
+  }
+
+  /**
+   * Mark constellation as selected.
+   */
+  dispatchSelected() {
+    this.selected.dispatch();
   }
 }

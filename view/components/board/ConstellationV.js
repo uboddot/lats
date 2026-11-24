@@ -12,7 +12,13 @@ export function ConstellationV(skyPM) {
       skyPM.constellations.subscribe().map((constellation) =>
         h(
           "g",
-          { color: constellation.color },
+          {
+            color:
+              constellation.hovered.subscribe() ||
+              constellation.selected.subscribe()
+                ? "red"
+                : constellation.color,
+          },
           constellation.lines.map(({ from, to }) =>
             h("line", {
               x1: from.pointOfStar().x,
