@@ -16,15 +16,13 @@ export class ConstellationsCardsPM {
    */
   selectedConstellationSky = new State(null);
 
-  constructor(constellations) {
-    constellations
-      .getAsArray()
-      .map((constellationSky) =>
-        this.constellationSkies.update([
-          ...this.constellationSkies.peek(),
-          new ConstellationSkyPM(constellationSky),
-        ]),
-      );
+  #deck;
+
+  constructor(deck) {
+    this.#deck = deck;
+    this.constellationSkies.update(
+      deck.getCards().map((card) => new ConstellationSkyPM(card)),
+    );
   }
 
   /**
@@ -44,13 +42,18 @@ export class ConstellationsCardsPM {
     return constellation === this.selectedConstellationSky.subscribe();
   }
 
-  getCurrentlyActiveConstellationName() {
-    const currentySelected = this.selectedConstellationSky.peek();
-    this.selectedConstellationSky.update(null);
+  getSelectedCard() {
+    return this.selectedConstellationSky.peek()?.card ?? null;
+  }
+
+  syncWithDeck() {
     this.constellationSkies.update(
-      this.constellationSkies.peek().filter((sky) => sky !== currentySelected),
+      this.constellationSkies.peek().filter((pm) => this.#deck.has(pm.card)),
     );
-    return currentySelected.constellationName;
+    const selected = this.selectedConstellationSky.peek();
+    if (selected && !this.#deck.has(selected.card)) {
+      this.selectedConstellationSky.update(null);
+    }
   }
 }
 
@@ -58,8 +61,9 @@ export class ConstellationsCardsPM {
  * The PM of a Sky with a single constellation and a name for that constellation.
  */
 export class ConstellationSkyPM {
-  constructor(constellationSkyModel) {
-    this.skyPM = new SkyPM(constellationSkyModel.sky);
-    this.constellationName = constellationSkyModel.constellationName;
+  constructor(card) {
+    this.card = card;
+    this.skyPM = new SkyPM(card.sky);
+    this.constellationName = card.name;
   }
 }

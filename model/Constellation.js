@@ -8,20 +8,19 @@ export class Constellation {
   name;
 
   /**
+   * @param {Array<ConstellationLine>} lines
+   * @param {String} name
+   */
+  constructor(lines, name) {
+    this.lines = lines;
+    this.name = name;
+  }
+
+  /**
    * @returns {Iterable} An Iterable of ConstellationLines
    */
   getLinesAsArray() {
     return this.lines;
-  }
-
-  /**
-   * @param {Iterable<ConstellationLine>} constilationLines
-   */
-  constructor(constilationLines, name) {
-    this.lines = constilationLines.map((line) => {
-      return new ConstellationLine(line.fromTile, line.toTile);
-    });
-    this.name = name;
   }
 }
 

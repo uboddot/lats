@@ -16,19 +16,21 @@ export class SkyPM {
   /** The State of an array of ConstellationPM's  */
   constellations = new State([]); // of ConstellationPM
 
-  constructor(sky, gamePM) {
+  #pmByTile;
+  #pmByConstellaion = new Map();
+
+  constructor(sky) {
     this.sky = sky;
     this.rows = sky.getHeight();
     this.columns = sky.getWidth();
-    this.tiles = sky.tiles.flat().map((t) => new TilePM(t, this));
-    const pmByTile = new Map(this.tiles.map((pm) => [pm.tile, pm]));
+    this.tiles = sky.getTiles().map((t) => new TilePM(t, this));
+    this.#pmByTile = new Map(this.tiles.map((pm) => [pm.tile, pm]));
     this.tiles.forEach((pm) => {
-      pm.neighbours = pm.tile.getNeighbours().map((nb) => pmByTile.get(nb));
+      pm.neighbours = pm.tile
+        .getNeighbours()
+        .map((nb) => this.#pmByTile.get(nb));
     });
-    sky.constillations.map((constellation) =>
-      this.#instanciateConstellationsFromModel(constellation, pmByTile),
-    );
-    this.gamePM = gamePM;
+    this.syncConstellations();
   }
 
   /**
@@ -82,37 +84,28 @@ export class SkyPM {
     }
   }
 
-  /**
-   * Save the current lines as a {@link ConstellationPM} {@link SkyPM.constellations} and then sets the current lines to be empty.
-   */
-  saveConstellation() {
-    const nameOfConstellation =
-      this.gamePM.getCurrentlyActiveConstellationName();
+  getDraftLines() {
+    return this.lines
+      .peek()
+      .map(({ from, to }) => ({ fromTile: from.tile, toTile: to.tile }));
+  }
 
-    let newConstellation = new ConstellationPM(
-      this.lines.peek(),
-      nameOfConstellation,
-    );
-    this.constellations.update([
-      ...this.constellations.peek(),
-      newConstellation,
-    ]);
+  clearDraft() {
+    this.unselectTile();
     this.lines.update([]);
   }
 
-  safeConstillationToModel() {
-    let modelLines = this.lines.peek().map((line) => {
-      {
-        return { fromTile: line.from.tile, toTile: line.to.tile };
-      }
-    });
-    this.sky.addConstillation(modelLines);
-  }
-
-  #instanciateConstellationsFromModel(constellation, pmByTile) {
-    this.constellations.update([
-      ...this.constellations.peek(),
-      ConstellationPM.fromModel(constellation, pmByTile),
-    ]);
+  syncConstellations() {
+    this.constellations.update(
+      this.sky.getConstellations().map((c) => {
+        if (!this.#pmByConstellaion.has(c)) {
+          this.#pmByConstellaion.set(
+            c,
+            ConstellationPM.fromModel(c, this.#pmByTile),
+          );
+        }
+        return this.#pmByConstellaion.get(c);
+      }),
+    );
   }
 }

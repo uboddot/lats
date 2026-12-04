@@ -5,9 +5,9 @@ export class Tile {
   rightNb;
   upNb;
   downNb;
-  constructor(width, height) {
-    this.col = width;
-    this.row = height;
+  constructor(col, row) {
+    this.col = col;
+    this.row = row;
   }
 
   getPosition() {

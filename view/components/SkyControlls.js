@@ -5,7 +5,8 @@ import { linkCSS } from "./util.js";
 linkCSS("./skyControlls.css", import.meta.url);
 
 export function SkyControlls() {
-  const skyPM = GameContext.use().getSkyPM();
+  const gamePM = GameContext.use();
+  const skyPM = gamePM.getSkyPM();
 
   return h(
     "div",
@@ -27,7 +28,7 @@ export function SkyControlls() {
       "button",
       {
         class: "constellation-save",
-        onclick: () => skyPM.saveConstellation(),
+        onclick: () => gamePM.saveConstellation(),
       },
       "save constellation",
     ),
